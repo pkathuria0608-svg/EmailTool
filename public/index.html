@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Agent</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, competent outbound sales desk; work tool, newspaper-clean
+   IDEA: a mail room: template drawer, compose desk with live letter preview, delivery ledger
+   PICTURE: the working tool itself: composer beside a rendered email, ledger with reply and click columns
+   COLOUR and TYPE: ice #dff1f7 ground, ink #06222e, hot pink #ff2e7e accent; Space Grotesk 500 + Inter
+   LAYOUT: header band with live totals, tab row, one panel per tab, two columns above 900px */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--card:light-dark(#ffffff,#0b2f3d);--line:light-dark(#b7d9e4,#1f4c5e);--mut:light-dark(#47656f,#9cc1cd);--acc:#ff2e7e;--acc2:light-dark(#d8165f,#ff5c97);--ok:light-dark(#0d7a50,#5fd6a4);--bad:light-dark(#b3261e,#ff8a80);--warn:light-dark(#8a5a00,#ffcf70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:24px;margin-bottom:12px}h3{font-size:18px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--ink);color:var(--bg);padding-bottom:0}
+header p{margin:6px 0 18px;color:light-dark(#b9dde8,#47656f);max-width:62ch}
+.tot{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:18px}
+.tot div{font-size:13px;color:light-dark(#b9dde8,#47656f)}.tot b{display:block;font:500 28px/1 "Space Grotesk",sans-serif;color:var(--bg)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:var(--bg);text-decoration:none;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:500;min-height:44px}
+nav a[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav a:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+label small,.hint{font-weight:400;color:var(--mut);font-size:13px}
+input,select,textarea{width:100%;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:light-dark(#f6fbfd,#06222e);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}.chk input{width:20px;min-height:20px;margin-top:3px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cols{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}button.pri:hover{background:var(--acc2)}
+button.ghost{background:none;border-color:transparent;color:var(--acc2);padding:10px 10px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.mail{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;color:#1a1a1a}
+.mail .hd{padding:12px 16px;border-bottom:1px solid #e3eef2;font-size:14px;background:#f7fbfc}
+.mail .hd div{display:flex;gap:8px}.mail .hd span{color:#5b7580;width:4.5em;flex:none}
+.mail .bd{padding:16px 18px;font:14px/1.6 Arial,sans-serif}.mail .bd p{margin:0 0 12px}.mail a{color:#d8165f}
+.note{padding:10px 14px;border-radius:8px;background:light-dark(#fff4d6,#3a2c05);color:var(--warn);font-size:14px;margin:10px 0}
+.note.ok{background:light-dark(#dcf5ea,#0b3a28);color:var(--ok)}.note.bad{background:light-dark(#fde4e1,#3d1210);color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.tpls{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.tpl h3{margin-bottom:6px}.tpl .sub{font-weight:600;font-size:14px;margin:8px 0 4px}.tpl .ex{font-size:14px;color:var(--mut);white-space:pre-line;max-height:7.5em;overflow:hidden}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:light-dark(#e8f4f8,#123f50);margin:2px 4px 2px 0}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:20px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--mut)}
+.kpis b{display:block;font:500 clamp(26px,4vw,34px)/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}td.n,th.n{text-align:right;white-space:nowrap}
+.chip{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}.c-sent{background:light-dark(#dcf5ea,#0b3a28);color:var(--ok)}.c-failed{background:light-dark(#fde4e1,#3d1210);color:var(--bad)}.c-unknown{background:light-dark(#fff4d6,#3a2c05);color:var(--warn)}
+.mut{color:var(--mut)}.sm{font-size:13px}a{color:var(--acc2)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(720px,94vw);padding:22px}
+dialog::backdrop{background:rgba(6,34,46,.55)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 15px Inter,sans-serif;min-height:44px;padding:10px 22px;border-radius:8px;text-decoration:none}.btn.pri{background:var(--acc);color:#fff}.btn.pri:hover{background:var(--acc2)}
+button.lt{color:var(--bg)}#who-email{color:light-dark(#b9dde8,#47656f)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band"><div class="wrap">
+<div class="row" style="justify-content:space-between"><h1>Sales Agent</h1><div class="row" id="who" hidden><span id="who-email" class="sm"></span><button class="ghost lt" id="b-out">Sign out</button></div></div>
+<p>Writes templates from your company values, sends them from your Gmail, and tracks every send, open, click and reply.</p>
+<div class="tot"><div><b id="h-sent">0</b>emails sent</div><div><b id="h-open">0</b>opened</div><div><b id="h-clk">0</b>clicked</div><div><b id="h-rep">0</b>replied</div></div>
+<nav role="tablist" id="tabs" hidden><a href="#compose" data-tab="compose" role="tab">Compose &amp; send</a><a href="#templates" data-tab="templates" role="tab">Templates</a><a href="#tracking" data-tab="tracking" role="tab">Tracking</a><a href="#company" data-tab="company" role="tab">Company values</a></nav>
+</div></header>
+<main class="band"><div class="wrap">
+<div id="sys"></div>
+
+<section id="login" class="card" hidden style="max-width:560px;margin:20px auto;text-align:center">
+<h2>Sign in to continue</h2>
+<p class="mut">Use your company Google account. You'll be asked to let the app send email from your Gmail and read message headers to spot replies.</p>
+<a class="btn pri" href="/auth/login">Sign in with Google</a>
+</section>
+
+<section class="panel" id="p-compose" hidden><div class="grid two">
+<div class="card">
+<h2>Compose a campaign</h2>
+<label for="c-tpl">Template</label><select id="c-tpl"></select>
+<label for="c-camp">Campaign name <small>groups sends and links in tracking</small></label><input id="c-camp" placeholder="e.g. Voice AI India SMEs, Dec">
+<label for="c-rec">Recipients <small>one per line: email, first name, company</small></label>
+<textarea id="c-rec" rows="6" placeholder="priya@acme.in, Priya, Acme Realty&#10;omar@gulfco.ae, Omar, GulfCo"></textarea>
+<div id="c-rinfo" class="hint"></div>
+<h3 style="margin-top:18px">Tracking</h3>
+<label class="chk"><input type="checkbox" checked disabled> <span>Link clicks for each recipient <span class="hint">(built in: every link goes through this app and carries UTM tags)</span></span></label>
+<label class="chk"><input type="checkbox" id="c-open" checked> <span>Opens, approximate <span class="hint">(a tiny image; some mail apps block or pre-load it)</span></span></label>
+<label for="c-test">Send a test first</label>
+<div class="row"><input id="c-test" type="email" placeholder="you@knowlarity.com" style="flex:1 1 200px"><button id="b-test">Send test</button></div>
+<div class="row" style="margin-top:18px"><button class="pri" id="b-send">Review &amp; send</button><button class="ghost" id="b-stop" hidden>Stop after this email</button></div>
+<div id="c-confirm"></div>
+<div id="c-prog"></div>
+<p class="hint">Gmail caps sending at about 500 emails a day on personal accounts and 2,000 on Workspace. Emails go one at a time, about one per second.</p>
+</div>
+<div>
+<h2>Preview</h2>
+<div class="mail"><div class="hd"><div><span>To</span><b id="pv-to">—</b></div><div><span>Subject</span><b id="pv-sub">—</b></div></div><div class="bd" id="pv-body"><p class="mut">Choose a template to preview it with your first recipient.</p></div></div>
+<p class="hint" id="pv-links"></p>
+</div></div></section>
+
+<section class="panel" id="p-templates" hidden>
+<div class="grid two">
+<div class="card">
+<h2>Generate templates</h2>
+<p class="hint" style="margin:0">Claude writes from the Company values tab and uses only the facts written there.</p>
+<div class="cols">
+<div><label for="g-goal">Goal</label><select id="g-goal"><option>Voice AI first pitch (new prospect)</option><option>Upsell Voice AI to an existing customer</option><option>Follow-up after no reply</option><option>Re-engage a dormant customer</option><option>Book a demo after an inbound enquiry</option><option>Pilot offer: 2-week paid trial</option><option>Renewal / account review</option></select></div>
+<div><label for="g-reg">Region</label><select id="g-reg"><option>India</option><option>MENA</option><option>LatAm</option><option>US</option><option>Global</option></select></div>
+<div><label for="g-lang">Language</label><select id="g-lang"><option>English</option><option>Arabic</option><option>Spanish</option><option>Portuguese</option><option>Hinglish (Hindi in Latin script)</option></select></div>
+<div><label for="g-tone">Tone</label><select id="g-tone"><option>Warm and consultative</option><option>Crisp and direct</option><option>Formal</option><option>Friendly and casual</option></select></div>
+<div><label for="g-n">How many</label><select id="g-n"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+</div>
+<label for="g-aud">Audience <small>industry, role, situation</small></label><input id="g-aud" placeholder="e.g. Real-estate SMEs with 10–50 sales agents, owner or sales head">
+<label for="g-extra">Anything else <small>optional</small></label><input id="g-extra" placeholder="e.g. mention our 7-day go-live, offer a pilot">
+<div class="row" style="margin-top:16px"><button class="pri" id="b-gen">Generate</button><button id="b-new">New blank template</button></div>
+<div id="g-out"></div>
+</div>
+<div><h2>Your templates</h2><div class="tpls" id="t-list"></div></div>
+</div></section>
+
+<section class="panel" id="p-tracking" hidden>
+<div class="row" style="justify-content:space-between;margin-bottom:14px"><div class="row"><label for="t-camp" style="margin:0">Campaign</label><select id="t-camp" style="width:auto;min-width:200px"></select><label class="chk" style="margin:0"><input type="checkbox" id="t-mine"> <span>Only mine</span></label></div>
+<div class="row"><button id="b-refresh">Refresh</button><button id="b-rep">Check my replies</button><button id="b-csv">Download CSV</button></div></div>
+<div id="t-msg"></div>
+<div class="kpis"><div><b id="k-sent">0</b>sent</div><div><b id="k-open">0%</b>opened (approx.)</div><div><b id="k-clk">0%</b>clicked a link</div><div><b id="k-rep">0%</b>replied</div><div><b id="k-fail">0</b>failed or unclear</div></div>
+<div class="card" style="margin-bottom:20px"><h2>By template</h2><div class="scroll"><table><thead><tr><th>Template</th><th class="n">Sent</th><th class="n">Opened</th><th class="n">Clicked</th><th class="n">Replied</th><th class="n">Reply rate</th></tr></thead><tbody id="t-bytpl"></tbody></table></div></div>
+<div class="card" style="margin-bottom:20px"><h2>Sent emails</h2><table class="stack"><thead><tr><th>Sent</th><th>To</th><th>Template · campaign</th><th>Status</th><th class="n">Opens</th><th class="n">Clicks</th><th>Replied</th><th>Gmail</th></tr></thead><tbody id="t-sends"></tbody></table></div>
+<div class="card"><h2>Link clicks</h2><p class="hint" style="margin-top:-6px">Every tracked link, by recipient. Security scanners at some companies open links automatically, so treat a lone click soon after sending with care.</p><table class="stack"><thead><tr><th>Destination</th><th>Recipient</th><th>Campaign</th><th class="n">Clicks</th><th>First click</th><th>Last click</th></tr></thead><tbody id="t-links"></tbody></table></div>
+</section>
+
+<section class="panel" id="p-company" hidden><div class="card" style="max-width:860px">
+<h2>Company values &amp; profile</h2>
+<p class="hint" style="margin-top:-4px">Every generated template draws only on what's written here, so keep facts accurate. Shared with everyone on your team who uses this app.</p>
+<form id="co"><div class="cols">
+<div><label for="co-name">Company name</label><input id="co-name"></div>
+<div><label for="co-web">Website <small>default link</small></label><input id="co-web" placeholder="https://"></div></div>
+<label for="co-about">What we do</label><textarea id="co-about" rows="3"></textarea>
+<label for="co-values">Our values <small>one per line</small></label><textarea id="co-values" rows="4"></textarea>
+<label for="co-prod">Products &amp; use cases <small>one per line</small></label><textarea id="co-prod" rows="5"></textarea>
+<label for="co-proof">Verified proof points <small>one per line: numbers, clients, certifications you can cite</small></label><textarea id="co-proof" rows="3"></textarea>
+<label for="co-tone">House tone</label><input id="co-tone">
+<div class="cols"><div><label for="co-sn">Sender name <small>blank = your Google name</small></label><input id="co-sn"></div><div><label for="co-st">Sender title</label><input id="co-st"></div><div><label for="co-ph">Phone</label><input id="co-ph"></div></div>
+<label for="co-opt">Opt-out line <small>added to every email</small></label><input id="co-opt">
+<div class="row" style="margin-top:16px"><button class="pri" type="submit">Save profile</button><span id="co-msg" class="hint"></span></div>
+</form></div></section>
+</div></main>
+
+<dialog id="dlg"><form id="ed" method="dialog">
+<h2 id="ed-h">Edit template</h2>
+<label for="ed-name">Name</label><input id="ed-name" required>
+<div class="cols"><div><label for="ed-goal">Goal</label><input id="ed-goal"></div><div><label for="ed-reg">Region</label><input id="ed-reg"></div></div>
+<label for="ed-sub">Subject <small>use {{first_name}} and {{company}}</small></label><input id="ed-sub" required>
+<label for="ed-body">Body <small>blank line between paragraphs; {{cta}} places the button</small></label><textarea id="ed-body" rows="10" required></textarea>
+<div class="cols"><div><label for="ed-cl">Button text</label><input id="ed-cl"></div><div><label for="ed-cu">Button link <small>blank = website</small></label><input id="ed-cu" placeholder="https://"></div></div>
+<div class="row" style="margin-top:18px;justify-content:flex-end"><button type="button" id="ed-x">Cancel</button><button class="pri" type="submit" id="ed-save">Save template</button></div>
+</form></dialog>
+<dialog id="dlg2"><h2>Delete this template?</h2><p id="del-t"></p><p class="hint">Emails already sent keep their tracking.</p><div class="row" style="justify-content:flex-end"><button id="del-x">Keep it</button><button class="pri" id="del-y">Delete</button></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const S={me:null,company:null,templates:[],sends:[],links:[],drafts:[],sending:false,stop:false,editId:null,delId:null};
+const fmt=ms=>ms?new Date(ms).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const safeUrl=u=>/^https:\/\//i.test(String(u||'').trim())?String(u).trim():'';
+const sysNote=(html,cls='')=>{$('#sys').innerHTML=html?`<div class="note ${cls}">${html}</div>`:''};
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'0%';
+
+async function api(path,{method='GET',body}={}){
+  const r=await fetch('/api'+path,{method,credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'sales-agent'},body:body?JSON.stringify(body):undefined});
+  let data=null;try{data=await r.json()}catch(e){}
+  if(r.status===401&&data&&data.error==='signin_required'){showLogin();throw{code:'signin_required',message:'Please sign in again.'}}
+  if(!r.ok)throw{code:data&&data.error||'http_'+r.status,status:r.status,message:data&&(data.message||data.detail)||'Request failed ('+r.status+').',data};
+  return data;
+}
+
+/* tabs */
+const TABS=['compose','templates','tracking','company'];
+function showTab(){if(!S.me)return;const h=location.hash.slice(1);const t=TABS.includes(h)?h:'compose';document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));document.querySelectorAll('section.panel').forEach(p=>{p.hidden=p.id!=='p-'+t});if(t==='tracking')loadTracking()}
+addEventListener('hashchange',showTab);
+function showLogin(){S.me=null;$('#login').hidden=false;$('#tabs').hidden=true;$('#who').hidden=true;document.querySelectorAll('section.panel').forEach(p=>p.hidden=true)}
+
+/* merge + preview (mirrors server/lib.js) */
+const merge=(s,r)=>String(s||'').replace(/\{\{\s*first_name\s*\}\}/gi,r.first||'there').replace(/\{\{\s*company\s*\}\}/gi,r.company||'your team');
+const ctaOf=(t,c)=>safeUrl(t.ctaUrl)||safeUrl(c&&c.website);
+function urlsIn(t,c){const set=new Set();const cta=ctaOf(t,c);if(cta)set.add(cta);String(t.body||'').replace(/https:\/\/[^\s<>()"']+/g,m=>{set.add(m.replace(/[.,;:!?]+$/,''));return m});return[...set]}
+function preview(t,r,c){
+  c=c||{};const cta=ctaOf(t,c);const cl=t.ctaLabel||'Book a 15-minute call';const body=merge(t.body,r);
+  const tok=/(\{\{\s*cta\s*\}\}|https:\/\/[^\s<>()"']+)/gi;
+  const ph=p=>p.split(tok).map((part,i)=>{if(i%2===0)return esc(part).replace(/\n/g,'<br>');if(/^\{\{/.test(part))return cta?`<a href="${esc(cta)}" target="_blank" rel="noopener" style="display:inline-block;background:#ff2e7e;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:bold">${esc(cl)}</a>`:esc(cl);const clean=part.replace(/[.,;:!?]+$/,'');return `<a href="${esc(clean)}" target="_blank" rel="noopener">${esc(clean)}</a>${esc(part.slice(clean.length))}`}).join('');
+  const sig=[c.senderName||(S.me&&S.me.name),c.senderTitle,c.name,c.phone].filter(Boolean);
+  let html=body.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${ph(p)}</p>`).join('');
+  if(sig.length)html+=`<p>${sig.map((s,i)=>i?esc(s):`<b>${esc(s)}</b>`).join('<br>')}</p>`;
+  if(c.optout)html+=`<p style="font-size:12px;color:#6b7c83">${esc(c.optout)}</p>`;
+  return{subject:merge(t.subject,r),html};
+}
+function parseRecipients(txt){const out=[],bad=[],seen=new Set();for(const raw of String(txt||'').split('\n')){const line=raw.trim();if(!line||/^e-?mail\b/i.test(line))continue;const parts=line.split(/[,;\t]/).map(s=>s.trim());const email=(parts.find(p=>/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(p))||'').toLowerCase();if(!email){bad.push(line);continue}if(seen.has(email))continue;seen.add(email);const rest=parts.filter(p=>p.toLowerCase()!==email);out.push({email,first:rest[0]||'',company:rest[1]||''})}return{out,bad}}
+const tplById=id=>S.templates.find(t=>t.id===id);
+
+/* compose */
+function renderTplSelect(){const sel=$('#c-tpl');const cur=sel.value;sel.innerHTML='<option value="">Choose a template…</option>'+S.templates.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');if(tplById(cur))sel.value=cur;renderPreview()}
+function renderPreview(){
+  const t=tplById($('#c-tpl').value);const{out,bad}=parseRecipients($('#c-rec').value);
+  $('#c-rinfo').textContent=out.length?`${out.length} recipient${out.length>1?'s':''}`+(bad.length?` · ${bad.length} line${bad.length>1?'s':''} without a valid email will be skipped`:''):'';
+  if(!t){$('#pv-to').textContent='—';$('#pv-sub').textContent='—';$('#pv-body').innerHTML='<p class="mut">Choose a template to preview it with your first recipient.</p>';$('#pv-links').textContent='';return}
+  const r=out[0]||{email:'first recipient',first:'',company:''};const m=preview(t,r,S.company);
+  $('#pv-to').textContent=r.email;$('#pv-sub').textContent=m.subject;$('#pv-body').innerHTML=m.html;
+  const u=urlsIn(t,S.company);$('#pv-links').textContent=u.length?`Tracked links: ${u.join(', ')}`:'No links in this template. Add a button link, or a website on the Company tab, to track clicks.';
+}
+['#c-tpl','#c-rec'].forEach(s=>$(s).addEventListener('input',renderPreview));
+$('#c-tpl').addEventListener('change',()=>{const t=tplById($('#c-tpl').value);if(t&&!$('#c-camp').value)$('#c-camp').value=`${t.name} · ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})}`});
+const prog=(html,cls='')=>{$('#c-prog').innerHTML=html?`<div class="note ${cls}">${html}</div>`:''};
+const HALT=['reauth','scope','limit','signin_required','template_not_found'];
+function precheck(test){
+  const t=tplById($('#c-tpl').value);if(!t){prog('Choose a template first.','bad');return null}
+  if(test){const e=$('#c-test').value.trim().toLowerCase();if(!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(e)){prog('Enter a valid test address.','bad');return null}const f=parseRecipients($('#c-rec').value).out[0]||{first:'',company:''};return{t,list:[{...f,email:e}]}}
+  const{out}=parseRecipients($('#c-rec').value);if(!out.length){prog('Add at least one recipient with a valid email.','bad');return null}
+  if(out.length>200){prog('Send at most 200 emails per batch to stay inside Gmail limits.','bad');return null}
+  return{t,list:out};
+}
+$('#b-test').addEventListener('click',()=>{const p=precheck(true);if(p)runSend(p,true)});
+$('#b-send').addEventListener('click',()=>{const p=precheck(false);if(!p)return;const camp=$('#c-camp').value.trim()||p.t.name;
+  $('#c-confirm').innerHTML=`<div class="note"><b>Send ${p.list.length} email${p.list.length>1?'s':''} from ${esc(S.me.email)}?</b><br>Template: ${esc(p.t.name)} · Campaign: ${esc(camp)}<div class="row" style="margin-top:10px"><button class="pri" id="b-go">Send now</button><button id="b-cancel">Cancel</button></div></div>`;
+  $('#b-go').addEventListener('click',()=>{$('#c-confirm').innerHTML='';runSend(p,false)},{once:true});$('#b-cancel').addEventListener('click',()=>{$('#c-confirm').innerHTML=''},{once:true})});
+$('#b-stop').addEventListener('click',()=>{S.stop=true;$('#b-stop').disabled=true});
+async function runSend({t,list},test){
+  if(S.sending)return;S.sending=true;S.stop=false;$('#b-send').disabled=$('#b-test').disabled=true;$('#b-stop').hidden=test;$('#b-stop').disabled=false;
+  const campaign=$('#c-camp').value.trim()||t.name;let ok=0,fail=0,unk=0,halt='';
+  for(let i=0;i<list.length;i++){
+    if(S.stop){halt='Stopped. The remaining recipients were not emailed.';break}
+    const r=list[i];prog(`Sending ${i+1} of ${list.length}: ${esc(r.email)}<div class="bar"><i style="width:${Math.round(i/list.length*100)}%"></i></div>`);
+    try{await api('/send',{method:'POST',body:{templateId:t.id,campaign,recipient:r,test,trackOpens:$('#c-open').checked}});ok++}
+    catch(e){if(HALT.includes(e.code)){halt=esc(e.message);break}(e.data&&e.data.status==='unknown')||e.code==='unknown'||!e.status?unk++:fail++}
+    if(i<list.length-1)await sleep(1100);
+  }
+  const parts=[`${ok} sent`];if(fail)parts.push(`${fail} failed`);if(unk)parts.push(`${unk} unclear: check Gmail Sent before resending`);
+  prog((test?(ok?'Test sent. Check your inbox.':''):parts.join(' · ')+'.')+(halt?' '+halt:''),halt||fail?'bad':'ok');
+  S.sending=false;$('#b-send').disabled=$('#b-test').disabled=false;$('#b-stop').hidden=true;
+  if(!test)loadTracking();
+}
+
+/* templates */
+async function loadTemplates(){try{S.templates=await api('/templates');renderTemplates();renderTplSelect()}catch(e){sysNote('Couldn\'t load templates: '+esc(e.message),'bad')}}
+function renderTemplates(){
+  $('#t-list').innerHTML=S.templates.length?S.templates.map(t=>`<article class="card tpl"><h3>${esc(t.name)}</h3><div>${[t.goal,t.region,t.language].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><div class="sub">${esc(t.subject)}</div><div class="ex">${esc(t.body)}</div><div class="row" style="margin-top:10px"><button class="pri" data-use="${esc(t.id)}">Use</button><button data-edit="${esc(t.id)}">Edit</button><button class="ghost" data-dup="${esc(t.id)}">Duplicate</button><button class="ghost" data-del="${esc(t.id)}">Delete</button></div></article>`).join(''):'<p class="mut">No templates yet. Generate some, or start a blank one.</p>';
+}
+$('#t-list').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  try{
+    if(b.dataset.use){$('#c-tpl').value=b.dataset.use;$('#c-tpl').dispatchEvent(new Event('change'));renderPreview();location.hash='compose'}
+    else if(b.dataset.edit)openEditor(tplById(b.dataset.edit));
+    else if(b.dataset.dup){const t=tplById(b.dataset.dup);if(t){await api('/templates',{method:'POST',body:{...t,name:t.name+' (copy)'}});loadTemplates()}}
+    else if(b.dataset.del){S.delId=b.dataset.del;$('#del-t').textContent=(tplById(S.delId)||{}).name||'';$('#dlg2').showModal()}
+  }catch(err){sysNote('Couldn\'t save: '+esc(err.message),'bad')}});
+$('#del-x').addEventListener('click',()=>$('#dlg2').close());
+$('#del-y').addEventListener('click',async()=>{$('#dlg2').close();try{await api('/templates/'+encodeURIComponent(S.delId),{method:'DELETE'});loadTemplates()}catch(e){sysNote('Couldn\'t delete: '+esc(e.message),'bad')}});
+function openEditor(t){S.editId=t&&t.id||null;$('#ed-h').textContent=S.editId?'Edit template':'New template';t=t||{};
+  $('#ed-name').value=t.name||'';$('#ed-goal').value=t.goal||'';$('#ed-reg').value=t.region||'';$('#ed-sub').value=t.subject||'';$('#ed-body').value=t.body||'Hi {{first_name}},\n\n\n\n{{cta}}';$('#ed-cl').value=t.ctaLabel||'Book a 15-minute call';$('#ed-cu').value=t.ctaUrl||'';$('#dlg').showModal()}
+$('#b-new').addEventListener('click',()=>openEditor(null));
+$('#ed-x').addEventListener('click',()=>$('#dlg').close());
+$('#ed').addEventListener('submit',async e=>{e.preventDefault();
+  const cu=$('#ed-cu').value.trim();if(cu&&!safeUrl(cu)){$('#ed-cu').setCustomValidity('Use a link that starts with https://');$('#ed-cu').reportValidity();return}$('#ed-cu').setCustomValidity('');
+  const old=S.editId?tplById(S.editId)||{}:{};const d={...old,name:$('#ed-name').value.trim(),goal:$('#ed-goal').value.trim(),region:$('#ed-reg').value.trim(),subject:$('#ed-sub').value.trim(),body:$('#ed-body').value,ctaLabel:$('#ed-cl').value.trim(),ctaUrl:cu};
+  $('#ed-save').disabled=true;try{S.editId?await api('/templates/'+encodeURIComponent(S.editId),{method:'PUT',body:d}):await api('/templates',{method:'POST',body:d});$('#dlg').close();loadTemplates()}catch(err){sysNote('Couldn\'t save: '+esc(err.message),'bad')}$('#ed-save').disabled=false});
+
+/* generator */
+$('#b-gen').addEventListener('click',async()=>{
+  const b=$('#b-gen');b.disabled=true;$('#g-out').innerHTML='<div class="note">Writing templates… this takes 10–30 seconds.</div>';
+  try{const r=await api('/templates/generate',{method:'POST',body:{goal:$('#g-goal').value,region:$('#g-reg').value,language:$('#g-lang').value,tone:$('#g-tone').value,n:$('#g-n').value,audience:$('#g-aud').value.trim(),extra:$('#g-extra').value.trim()}});S.drafts=r.drafts||[];renderDrafts()}
+  catch(e){$('#g-out').innerHTML=`<div class="note bad">${e.code==='company_profile_missing'?'Fill in the Company values tab first.':esc(e.message)}</div>`}
+  b.disabled=false});
+function renderDrafts(){$('#g-out').innerHTML=S.drafts.length?`<div class="row" style="margin:16px 0 8px;justify-content:space-between"><h3>Drafts</h3><button class="pri" data-all="1">Save all</button></div>`+S.drafts.map((d,i)=>`<div class="card tpl" style="margin-bottom:10px"><h3>${esc(d.name)}</h3>${d.angle?`<span class="tag">${esc(d.angle)}</span>`:''}<div class="sub">${esc(d.subject)}</div><div class="ex" style="max-height:none">${esc(d.body)}</div><div class="row" style="margin-top:8px"><button data-save="${i}">Save</button><button class="ghost" data-drop="${i}">Discard</button></div></div>`).join(''):''}
+$('#g-out').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  try{if(b.dataset.all){b.disabled=true;for(const d of S.drafts)await api('/templates',{method:'POST',body:d});S.drafts=[];loadTemplates()}else if(b.dataset.save){await api('/templates',{method:'POST',body:S.drafts[+b.dataset.save]});S.drafts.splice(+b.dataset.save,1);loadTemplates()}else if(b.dataset.drop){S.drafts.splice(+b.dataset.drop,1)}renderDrafts()}catch(err){sysNote('Couldn\'t save: '+esc(err.message),'bad')}});
+
+/* tracking */
+async function loadTracking(){try{const[s,l]=await Promise.all([api('/sends'),api('/links')]);S.sends=s;S.links=l;renderTracking()}catch(e){if(e.code!=='signin_required')tmsg('Couldn\'t load tracking: '+esc(e.message),'bad')}}
+const tmsg=(h,c='')=>{$('#t-msg').innerHTML=h?`<div class="note ${c}">${h}</div>`:''};
+function filtered(){const cf=$('#t-camp').value,mine=$('#t-mine').checked;return S.sends.filter(s=>(!cf||s.campaign===cf)&&(!mine||s.sender===S.me.email))}
+function renderTracking(){
+  const sel=$('#t-camp');const cur=sel.value;const camps=[...new Set(S.sends.map(s=>s.campaign).filter(Boolean))];
+  sel.innerHTML='<option value="">All campaigns</option>'+camps.map(c=>`<option>${esc(c)}</option>`).join('');if(camps.includes(cur))sel.value=cur;
+  const rows=filtered();const sent=rows.filter(s=>s.status==='sent');
+  const opened=sent.filter(s=>s.opens>0),clicked=sent.filter(s=>s.clicks>0),rep=sent.filter(s=>s.replied);
+  $('#k-sent').textContent=sent.length;$('#k-open').textContent=pct(opened.length,sent.filter(s=>s.trackOpens).length);$('#k-clk').textContent=pct(clicked.length,sent.length);$('#k-rep').textContent=pct(rep.length,sent.length);$('#k-fail').textContent=rows.length-sent.length;
+  const all=S.sends.filter(s=>s.status==='sent');$('#h-sent').textContent=all.length;$('#h-open').textContent=all.filter(s=>s.opens>0).length;$('#h-clk').textContent=all.filter(s=>s.clicks>0).length;$('#h-rep').textContent=all.filter(s=>s.replied).length;
+  const by={};for(const s of sent){const k=s.template||'—';const v=by[k]=by[k]||{n:0,o:0,c:0,r:0};v.n++;if(s.opens>0)v.o++;if(s.clicks>0)v.c++;if(s.replied)v.r++}
+  const bt=Object.entries(by).sort((a,b)=>b[1].n-a[1].n);
+  $('#t-bytpl').innerHTML=bt.length?bt.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.n}</td><td class="n">${v.o}</td><td class="n">${v.c}</td><td class="n">${v.r}</td><td class="n">${pct(v.r,v.n)}</td></tr>`).join(''):'<tr><td colspan="6" class="mut">Nothing sent yet.</td></tr>';
+  $('#t-sends').innerHTML=rows.length?rows.slice(0,400).map(s=>`<tr><td>${esc(fmt(s.sentAt))}${s.sender&&s.sender!==S.me.email?`<br><span class="sm mut">by ${esc(s.sender)}</span>`:''}</td><td>${esc(s.first||'')} <span class="mut">${esc(s.email)}</span>${s.company?`<br><span class="sm mut">${esc(s.company)}</span>`:''}</td><td>${esc(s.template)}<br><span class="sm mut">${esc(s.campaign)}</span></td><td><span class="chip c-${esc(s.status)}">${esc(s.status==='unknown'?'unclear':s.status)}</span>${s.error?`<br><span class="sm mut">${esc(String(s.error).slice(0,90))}</span>`:''}</td><td class="n">${s.trackOpens?(s.opens||0):'<span class="sm mut">off</span>'}</td><td class="n">${s.clicks||0}</td><td>${s.replied?`<b style="color:var(--ok)">Yes</b>${s.repliedAt?`<br><span class="sm mut">${esc(fmt(s.repliedAt))}</span>`:''}`:(s.repliedCheckedAt?'Not yet':'')}</td><td>${safeUrl(s.viewUrl)&&s.sender===S.me.email?`<a href="${esc(s.viewUrl)}" target="_blank" rel="noopener">Open</a>`:''}</td></tr>`).join(''):'<tr><td colspan="8" class="mut">No emails sent yet.</td></tr>';
+  const ids=new Set(rows.map(s=>s.id));const lk=S.links.filter(l=>ids.has(l.sendId)).sort((a,b)=>(b.clicks||0)-(a.clicks||0)||(b.createdAt||0)-(a.createdAt||0));
+  $('#t-links').innerHTML=lk.length?lk.slice(0,400).map(l=>`<tr><td><code class="sm">${esc(l.original||l.url)}</code></td><td>${esc(l.email)}</td><td>${esc(l.campaign)}</td><td class="n"><b>${+l.clicks||0}</b></td><td class="sm">${esc(fmt(l.firstClickAt))}</td><td class="sm">${esc(fmt(l.lastClickAt))}</td></tr>`).join(''):'<tr><td colspan="6" class="mut">No tracked links yet.</td></tr>';
+}
+$('#t-camp').addEventListener('change',renderTracking);$('#t-mine').addEventListener('change',renderTracking);
+$('#b-refresh').addEventListener('click',()=>{tmsg('');loadTracking()});
+$('#b-rep').addEventListener('click',async()=>{const b=$('#b-rep');b.disabled=true;tmsg('Checking your Gmail threads…');
+  try{const r=await api('/replies/check',{method:'POST',body:{}});tmsg(r.checked?`Checked ${r.checked} thread${r.checked>1?'s':''}: ${r.found} new repl${r.found===1?'y':'ies'}.`:'No open threads to check.','ok');loadTracking()}catch(e){tmsg(esc(e.message),'bad')}b.disabled=false});
+$('#b-csv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=filtered();
+  const csv=['sent_at,sender,email,first_name,company,template,campaign,subject,status,opens,clicks,replied'].concat(rows.map(s=>[new Date(s.sentAt||0).toLocaleString('en-IN'),s.sender,s.email,s.first,s.company,s.template,s.campaign,s.subject,s.status,s.opens||0,s.clicks||0,s.replied?'yes':'no'].map(q).join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='sales-agent-tracking.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+
+/* company */
+const CO=[['name','#co-name'],['website','#co-web'],['about','#co-about'],['values','#co-values'],['products','#co-prod'],['proof','#co-proof'],['tone','#co-tone'],['senderName','#co-sn'],['senderTitle','#co-st'],['phone','#co-ph'],['optout','#co-opt']];
+function renderCompany(){const c=S.company||{};for(const[k,s]of CO){const v=c[k];$(s).value=Array.isArray(v)?v.join('\n'):(v||'')}}
+$('#co').addEventListener('submit',async e=>{e.preventDefault();
+  const w=$('#co-web').value.trim();if(w&&!safeUrl(w)){$('#co-msg').textContent='Website must start with https://';return}
+  const d={};for(const[k,s]of CO)d[k]=$(s).value;
+  try{S.company=await api('/company',{method:'PUT',body:d});renderCompany();renderPreview();$('#co-msg').textContent='Saved.'}catch(err){$('#co-msg').textContent='Couldn\'t save: '+err.message}});
+
+/* session */
+$('#b-out').addEventListener('click',async()=>{try{await fetch('/auth/logout',{method:'POST',headers:{'X-Requested-With':'sales-agent'}})}catch(e){}showLogin()});
+(async()=>{
+  const q=new URLSearchParams(location.search);if(q.get('signin'))sysNote('Sign-in was cancelled or refused: '+esc(q.get('signin')),'bad');
+  try{S.me=await api('/me')}catch(e){if(e.code!=='signin_required')sysNote('Can\'t reach the server: '+esc(e.message),'bad');return}
+  $('#login').hidden=true;$('#tabs').hidden=false;$('#who').hidden=false;$('#who-email').textContent=S.me.email;
+  showTab();
+  try{S.company=await api('/company')}catch(e){}renderCompany();
+  await loadTemplates();loadTracking();
+})();
+}
+</script>
+</body></html>
