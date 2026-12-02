@@ -1,0 +1,38 @@
+[
+  {
+    "id": "voice-ai-intro",
+    "name": "Voice AI intro: speed-to-lead",
+    "goal": "Voice AI first pitch (new prospect)",
+    "region": "India",
+    "language": "English",
+    "angle": "Outcomes over features",
+    "subject": "{{first_name}}, how fast does {{company}} call new leads back?",
+    "body": "Hi {{first_name}},\n\nMost leads go cold within minutes of an enquiry. When the sales team is busy, many are never called back at all.\n\nOur Voice AI agent calls every new lead back within seconds, any time of day, asks your qualifying questions in English or Hindi, and passes only the interested ones to your team with notes.\n\nWe set it up around your existing CRM and script, and our delivery team handles go-live end to end.\n\nWorth a 15-minute look at how it would work for {{company}}?\n\n{{cta}}",
+    "ctaLabel": "Book a 15-minute demo",
+    "ctaUrl": ""
+  },
+  {
+    "id": "voice-ai-upsell",
+    "name": "Existing customer: add Voice AI",
+    "goal": "Upsell Voice AI to an existing customer",
+    "region": "India",
+    "language": "English",
+    "angle": "Fast go-live",
+    "subject": "An easy next step for {{company}}'s calling",
+    "body": "Hi {{first_name}},\n\nThank you for running {{company}}'s calling on Knowlarity. Since your numbers and IVR are already with us, adding a Voice AI agent is quick. There's no new infrastructure to set up.\n\nTeams like yours use it for instant lead callbacks, payment or appointment reminders, and answering calls after hours, so your agents spend time only on conversations that need a person.\n\nWe can start with a short pilot on one use case and measure the result before you commit.\n\n{{cta}}",
+    "ctaLabel": "Plan a pilot",
+    "ctaUrl": ""
+  },
+  {
+    "id": "follow-up",
+    "name": "Follow-up after no reply",
+    "goal": "Follow-up after no reply",
+    "region": "Global",
+    "language": "English",
+    "angle": "A real delivery team",
+    "subject": "Quick follow-up for {{company}}",
+    "body": "Hi {{first_name}},\n\nFollowing up on my last note in case it got buried.\n\nIf missed calls or slow lead follow-up are costing {{company}} business, a Voice AI agent can cover that around the clock. Our team does the setup with you, so there's little lift on your side.\n\nHappy to share a short recorded demo if that's easier than a call.\n\n{{cta}}",
+    "ctaLabel": "Pick a time",
+    "ctaUrl": ""
+  }
+]

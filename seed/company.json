@@ -1,0 +1,30 @@
+{
+  "name": "Knowlarity, a Gupshup company",
+  "website": "https://www.knowlarity.com",
+  "about": "Cloud communication platform for businesses: cloud telephony, IVR, virtual numbers, contact-centre tools and Voice AI agents that call, qualify and support customers automatically.",
+  "values": [
+    "Fast go-live: live in days, not months",
+    "Reliable, always-on voice infrastructure",
+    "A real delivery team that onboards you end to end",
+    "Compliance-first calling in every market we serve",
+    "Outcomes over features: more connected leads, fewer missed calls"
+  ],
+  "products": [
+    "Voice AI agents: instant callback and qualification of new leads",
+    "Voice AI agents: payment, appointment and order/COD confirmation calls",
+    "Voice AI agents: after-hours inbound L1 support",
+    "Cloud telephony and IVR",
+    "Virtual and toll-free numbers",
+    "Call tracking, recording and analytics",
+    "Contact-centre dialers",
+    "WhatsApp and messaging via Gupshup"
+  ],
+  "proof": [
+    "Active-active Dubai data centres with automatic failover for MENA customers"
+  ],
+  "tone": "Warm, consultative, concise. No hype.",
+  "senderName": "Pankaj",
+  "senderTitle": "Delivery Head",
+  "phone": "",
+  "optout": "Not the right person, or prefer fewer emails? Just reply \"no thanks\" and I won't follow up."
+}

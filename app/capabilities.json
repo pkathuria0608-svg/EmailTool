@@ -1,0 +1,10 @@
+{
+  "db": {},
+  "sample": {},
+  "mcp": {
+    "servers": [
+      { "server": "Gmail", "tools": ["send_message", "get_thread"] },
+      { "server": "Bitly", "tools": ["create_short_link", "link_clicks_summary"] }
+    ]
+  }
+}
