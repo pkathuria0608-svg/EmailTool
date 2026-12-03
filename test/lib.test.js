@@ -57,6 +57,8 @@ test('isAllowed respects domain and email lists', () => {
   assert.ok(isAllowed('partner@gmail.com', cfg));
   assert.ok(!isAllowed('someone@evil-knowlarity.com', cfg));
   assert.ok(!isAllowed('a@knowlarity.com', { domains: [], emails: [] }));
+  assert.ok(isAllowed('anyone@gmail.com', { domains: ['*'], emails: [] }));
+  assert.ok(!isAllowed('not-an-email', { domains: ['*'], emails: [] }));
 });
 
 test('token encryption round-trips and rejects wrong key', () => {

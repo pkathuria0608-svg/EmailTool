@@ -8,7 +8,7 @@ set -euo pipefail
 PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"
 REGION="${REGION:-asia-south1}"                 # Mumbai
 SERVICE="${SERVICE:-sales-agent}"
-ALLOWED_DOMAIN="${ALLOWED_DOMAIN:-knowlarity.com}"
+ALLOWED_DOMAIN="${ALLOWED_DOMAIN:-knowlarity.com}"   # use * to allow any Google account
 ALLOWED_EMAILS="${ALLOWED_EMAILS:-}"            # comma-separated extra addresses
 CLAUDE_MODEL="${CLAUDE_MODEL:-claude-sonnet-5-5}"
 VERTEX_REGION="${VERTEX_REGION:-global}"

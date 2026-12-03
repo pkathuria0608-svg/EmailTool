@@ -72,7 +72,7 @@ app.get('/auth/login', (req, res) => {
   req.session.state = state;
   const url = oauth(req).generateAuthUrl({
     access_type: 'offline', prompt: 'consent', scope: SCOPES, state, include_granted_scopes: true,
-    ...(cfg.allow.domains.length === 1 ? { hd: cfg.allow.domains[0] } : {}),
+    ...(cfg.allow.domains.length === 1 && cfg.allow.domains[0] !== '*' ? { hd: cfg.allow.domains[0] } : {}),
   });
   res.redirect(url);
 });

@@ -59,7 +59,7 @@ The script prints a line like `https://sales-agent-xxxx.asia-south1.run.app/auth
 
 ### Options
 ```bash
-ALLOWED_DOMAIN=knowlarity.com,gupshup.io    # domains allowed to sign in
+ALLOWED_DOMAIN=knowlarity.com,gupshup.io    # domains allowed to sign in ('*' = any Google account)
 ALLOWED_EMAILS=partner@gmail.com             # extra individual addresses
 REGION=asia-south1                           # Cloud Run + Firestore region
 CLAUDE_MODEL=claude-sonnet-5-5               # any Claude model enabled in Model Garden

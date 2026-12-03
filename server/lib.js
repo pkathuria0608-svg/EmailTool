@@ -127,13 +127,14 @@ export function buildMime({ fromName, fromEmail, to, subject, html, text }) {
   return Buffer.from(lines.join('\r\n'), 'utf8').toString('base64url');
 }
 
-// Who may sign in. Empty config lets nobody in (safe default).
+// Who may sign in. '*' in domains allows any verified Google account.
+// Empty config lets nobody in (safe default).
 export function isAllowed(email, { domains = [], emails = [] } = {}) {
   const e = String(email || '').toLowerCase();
   if (!isEmail(e)) return false;
   if (emails.includes(e)) return true;
   const d = e.split('@')[1];
-  return domains.includes(d);
+  return domains.includes('*') || domains.includes(d);
 }
 
 export const csvList = (s) =>
